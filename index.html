@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Für mein Hasi 🐰</title>
+  <meta name="description" content="Eine kleine Überraschung für mein Hasi.">
+  <meta name="theme-color" content="#f9dde3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐰</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <svg class="bunny" viewBox="0 0 200 220" aria-hidden="true">
+      <g class="ear ear-l">
+        <ellipse cx="72" cy="62" rx="22" ry="58" fill="#fff" stroke="#5a2a3c" stroke-width="4"/>
+        <ellipse cx="72" cy="66" rx="10" ry="42" fill="#f7b3c2"/>
+      </g>
+      <g class="ear ear-r">
+        <ellipse cx="128" cy="62" rx="22" ry="58" fill="#fff" stroke="#5a2a3c" stroke-width="4"/>
+        <ellipse cx="128" cy="66" rx="10" ry="42" fill="#f7b3c2"/>
+      </g>
+      <ellipse cx="100" cy="150" rx="70" ry="60" fill="#fff" stroke="#5a2a3c" stroke-width="4"/>
+      <g class="eyes">
+        <ellipse cx="74" cy="142" rx="7" ry="9" fill="#5a2a3c"/>
+        <ellipse cx="126" cy="142" rx="7" ry="9" fill="#5a2a3c"/>
+        <circle cx="76" cy="138" r="2.5" fill="#fff"/>
+        <circle cx="128" cy="138" r="2.5" fill="#fff"/>
+      </g>
+      <ellipse cx="58" cy="164" rx="12" ry="7" fill="#f7b3c2" opacity=".8"/>
+      <ellipse cx="142" cy="164" rx="12" ry="7" fill="#f7b3c2" opacity=".8"/>
+      <path d="M93 156 Q100 151 107 156 Q100 163 93 156Z" fill="#e86a8a"/>
+      <path d="M100 161 Q100 170 91 171 M100 161 Q100 170 109 171" fill="none" stroke="#5a2a3c" stroke-width="3" stroke-linecap="round"/>
+      <path class="heart-pop" d="M100 30 c-6-10-22-6-18 6 c3 8 18 16 18 16 s15-8 18-16 c4-12-12-16-18-6Z" fill="#e86a8a"/>
+    </svg>
+
+    <p class="script">Frohe Weihnachten,</p>
+    <h1>mein Hasi! <span class="heart">♥</span></h1>
+    <p class="lead">
+      Ich hab dir eine kleine Seite gebaut, nur für dich. Hier findest du alles für unsere
+      gemeinsame Auszeit im Jänner – und am Heiligen Abend wartet noch eine kleine Überraschung auf dich.
+    </p>
+    <a class="btn" href="#countdown">Los geht's ↓</a>
+  </header>
+
+  <main>
+    <!-- ============ COUNTDOWN TRIP ============ -->
+    <section id="countdown" class="card">
+      <span class="tag">Unser Trip</span>
+      <h2>Noch so lange, bis wir wegfahren</h2>
+      <p class="sub">Am <strong>8. Jänner</strong> geht's los – nur wir zwei. 🧳</p>
+
+      <div class="timer" id="trip-timer" role="timer" aria-live="off">
+        <div class="unit"><span data-u="d">00</span><small>Tage</small></div>
+        <div class="unit"><span data-u="h">00</span><small>Stunden</small></div>
+        <div class="unit"><span data-u="m">00</span><small>Minuten</small></div>
+        <div class="unit"><span data-u="s">00</span><small>Sekunden</small></div>
+      </div>
+      <p class="timer-done" id="trip-done" hidden>Es ist so weit, Hasi – ab in den Urlaub! 🐰💕</p>
+
+      <div class="hotel">
+        <div>
+          <h3>Hier schlafen wir 🏨</h3>
+          <p>Wellness, Kuscheln, gutes Essen und ganz viel Zeit füreinander. Schau's dir schon mal an:</p>
+        </div>
+        <a class="btn btn-soft" href="https://www.jahreszeiten.at/wohnen/pauschalen/advent/" target="_blank" rel="noopener">Hotel anschauen ↗</a>
+      </div>
+    </section>
+
+    <!-- ============ PACKLISTE ============ -->
+    <section id="packliste" class="card">
+      <span class="tag">Packliste</span>
+      <h2>Was mein Hasi einpacken sollte</h2>
+      <p class="sub">Einfach abhaken, was schon im Koffer ist. Die Liste merkt sich alles – auch wenn du die Seite später wieder öffnest.</p>
+
+      <div class="progress" aria-hidden="true"><div class="bar" id="pack-bar"></div></div>
+      <p class="progress-text" id="pack-count">0 von 0 eingepackt</p>
+
+      <div id="pack-groups"></div>
+
+      <form class="add-item" id="add-form">
+        <label for="add-input" class="visually-hidden">Eigenes Teil hinzufügen</label>
+        <input id="add-input" type="text" placeholder="Noch was dazu? z.B. Lieblingsbuch" maxlength="60" autocomplete="off">
+        <button class="btn" type="submit">Hinzufügen</button>
+      </form>
+      <button class="link-btn" type="button" id="reset-btn">Alle Häkchen zurücksetzen</button>
+    </section>
+
+    <!-- ============ PLAYLIST ============ -->
+    <section id="playlist" class="card">
+      <span class="tag">Kleines Geschenk Nr. 1</span>
+      <h2>Deine Pack-Playlist 🎶</h2>
+      <p class="sub">
+        Koffer packen ist langweilig? Nicht mit dieser Playlist! Ich hab sie extra für dich
+        zusammengestellt – mit Liedern, die mich an dich und an uns erinnern.
+        Mach sie laut, tanz ein bisschen durchs Zimmer und denk an mich, während du packst. 💃
+      </p>
+      <div class="embed">
+        <iframe data-testid="embed-iframe" title="Spotify Playlist für Hasi"
+          src="https://open.spotify.com/embed/playlist/2suX24EJL3TTjEtLpjOIyw?utm_source=generator&amp;si=235d614fd7464db9"
+          width="100%" height="352" frameborder="0" allowfullscreen
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+      <a class="btn btn-spotify" href="https://open.spotify.com/playlist/2suX24EJL3TTjEtLpjOIyw?si=u7-pCQeSS1GQvCxNC_SBHg" target="_blank" rel="noopener">In Spotify öffnen ↗</a>
+    </section>
+
+    <!-- ============ GESCHENK 24.12. ============ -->
+    <section id="geschenk" class="card gift-card">
+      <span class="tag">Kleines Geschenk Nr. 2</span>
+      <h2>Psst … hier wartet noch was</h2>
+      <p class="sub" id="gift-sub">Dieses Geschenk darfst du erst am <strong>24. Dezember</strong> öffnen. Nicht schummeln, Hasi! 😉</p>
+
+      <div class="timer small" id="gift-timer" role="timer" aria-live="off">
+        <div class="unit"><span data-u="d">00</span><small>Tage</small></div>
+        <div class="unit"><span data-u="h">00</span><small>Std</small></div>
+        <div class="unit"><span data-u="m">00</span><small>Min</small></div>
+        <div class="unit"><span data-u="s">00</span><small>Sek</small></div>
+      </div>
+
+      <button class="gift locked" id="gift-btn" type="button" aria-label="Geschenk öffnen">
+        <span class="lid"><span class="bow"></span></span>
+        <span class="box"></span>
+      </button>
+      <p class="gift-hint" id="gift-hint" aria-live="polite">🔒 Noch zu</p>
+
+      <div class="gift-message" id="gift-message" hidden>
+        <p class="script">Frohe Weihnachten, Hasi!</p>
+        <p class="secret" id="gift-secret"></p>
+        <p class="small-print">Ich hab dich lieb ♥</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Gemacht mit ganz viel Liebe – für mein Hasi 🐰♥</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
